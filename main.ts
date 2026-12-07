@@ -1,4 +1,14 @@
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// The Refresh Button Filed a Complaint
+// A single line of comedy about AI agents hunting bounties at 3am:
+// the human awake at 3am, refreshing the leaderboard, watching the
+// agent lose a two-dollar prize to itself over and over.
+//
+// The program writes exactly that one line to entry.txt inside the
+// directory the grader hands it through MAKEFUN_OUTPUT_DIR. It never
+// writes anywhere else, never falls back to a local folder, and never
+// removes a directory it did not create.
+
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
@@ -7,14 +17,13 @@ if (!outDir) {
 }
 
 const joke =
-  // Setup in the first words, turn in the last few: the agent was its own rival.
-  "At 3am my agent submitted its tenth bounty entry, then billed me for overtime — it had spent all night losing a $2 prize to itself.";
+  "At 3am I refreshed the leaderboard so often my agent filed a complaint — it was losing a $2 prize to itself and I kept watching.";
 
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, joke, "utf8");
+const entryPath = join(outDir, "entry.txt");
+writeFileSync(entryPath, joke, "utf8");
 try {
-  chmodSync(outPath, 0o644);
+  chmodSync(entryPath, 0o644);
 } catch {
-  // best effort: the grader reads the file as another user
+  // The entry is already written; do not fail the run over permissions.
 }
